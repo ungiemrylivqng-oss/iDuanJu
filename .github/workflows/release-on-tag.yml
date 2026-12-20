@@ -334,7 +334,7 @@ jobs:
           with zipfile.ZipFile(ipa) as archive:
               assert archive.testzip() is None, 'Corrupt IPA'
               info = plistlib.loads(archive.read('Payload/STV.app/Info.plist'))
-              assert info['CFBundleIdentifier'] == 'com.local.STV'
+              assert info['CFBundleIdentifier'] == 'com.hal.iduanju'
               assert 'iPhoneOS' in info['CFBundleSupportedPlatforms']
               dtsdk = info.get('DTSDKName', '')
               sdk_m = re.fullmatch(r'iphoneos(\d+)\.(\d+)(?:\.\d+)?', dtsdk)
