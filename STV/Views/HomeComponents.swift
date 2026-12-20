@@ -404,7 +404,7 @@ struct PosterHero: View {
         .clipShape(RoundedRectangle(cornerRadius: corner, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: corner, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.22), style: StrokeStyle(lineWidth: 1.15, lineCap: .round, dash: [7, 5]))
+                .strokeBorder(Color.white.opacity(0.10), lineWidth: 0.8)
         )
         // Shadow of a plain shape behind the card: radius stays inside horizontal pagePadding so the pager never clips it.
         .background { RoundedRectangle(cornerRadius: corner, style: .continuous).fill(Color.black.shadow(.drop(color: .black.opacity(isTablet ? 0.20 : 0.22), radius: isTablet ? 14 : 15, y: isTablet ? 8 : 14))).padding(1) }
@@ -515,7 +515,7 @@ struct PosterHero: View {
                         .foregroundStyle(Color(red: 0.067, green: 0.075, blue: 0.090))
                         .padding(.horizontal, 22)
                         .frame(height: 44)
-                        .background(Color.white.opacity(0.97))
+                        .background(YMTheme.lime)
                         .overlay(alignment: .bottomLeading) {
                             if let p = prog, p.fraction > 0.01 {
                                 GeometryReader { g in
@@ -584,7 +584,7 @@ struct PosterHero: View {
                         .accessibilityIdentifier("home.hero.cover")
                     VStack(alignment: .leading, spacing: 6) {
                         Text(kicker(rank)).font(.system(size: 11, weight: .heavy)).tracking(0.6)
-                            .foregroundStyle(Color(red: 0.949, green: 0.710, blue: 0.361)).lineLimit(1)
+                            .foregroundStyle(YMTheme.lime).lineLimit(1)
                         Text(s.title).font(.system(size: 16, weight: .bold)).foregroundStyle(.white).lineLimit(3)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -647,7 +647,7 @@ struct PosterHero: View {
     }
 
     private var detailButton: some View {
-        PillButtonLabel(title: "查看详情", icon: "play.fill", tone: .white, small: true)
+        PillButtonLabel(title: "立即播放", icon: "play.fill", tone: .accent, small: true)
     }
 
     private var dots: some View {

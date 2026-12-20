@@ -60,15 +60,12 @@ struct ChipFlow: View {
 // MARK: Rank numerals
 
 enum RankStyle {
+    /// Redesign: one accent only — top-3 ranks are acid lime, card scrim is obsidian.
     static func color(_ r: Int) -> Color {
-        switch r { case 1: Color(red: 1, green: 0.27, blue: 0.2); case 2: Color(red: 1, green: 0.55, blue: 0.15); case 3: Color(red: 1, green: 0.78, blue: 0.2); default: .white.opacity(0.85) }
+        r <= 3 ? STVTheme.accent : .white.opacity(0.85)
     }
     static func tint(_ r: Int) -> Color {
-        switch r {
-        case 1: Color(red: 0.80, green: 0.14, blue: 0.22)
-        case 2: Color(red: 0.18, green: 0.25, blue: 0.78)
-        default: Color(red: 0.88, green: 0.32, blue: 0.18)
-        }
+        Color(red: 0.039, green: 0.039, blue: 0.047)
     }
 }
 
@@ -182,7 +179,7 @@ struct TopRankCard: View {
                 }
                 .overlay(alignment: .bottom) {
                     VStack(spacing: 2) {
-                        Text("TOP\(rank)").font(.system(size: 24, weight: .black, design: .rounded))
+                        Text("TOP\(rank)").font(.system(size: 24, weight: .black, design: .rounded)).foregroundStyle(YMTheme.lime)
                         Text(series.title).font(.subheadline.weight(.semibold)).lineLimit(1)
                         Text(Fmt.meta(series)).font(.caption2).opacity(0.8).lineLimit(1)
                     }
@@ -206,9 +203,9 @@ struct CompactRankRow: View {
                     .frame(width: 46, height: 62)
                     .zoomSource(series.id, ns)
                     .overlay(alignment: .topTrailing) {
-                        Text("\(rank)").font(.caption2.weight(.heavy)).foregroundStyle(.white)
+                        Text("\(rank)").font(.caption2.weight(.heavy)).foregroundStyle(rank <= 3 ? STVTheme.onAccent : .white)
                             .padding(.horizontal, 4).padding(.vertical, 1)
-                            .background(rank <= 3 ? RankStyle.color(rank) : Color(red: 0.8, green: 0.15, blue: 0.25), in: RoundedRectangle(cornerRadius: 4))
+                            .background(rank <= 3 ? RankStyle.color(rank) : Color.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 4))
                     }
                 VStack(alignment: .leading, spacing: 4) {
                     Text(series.title).font(.subheadline.weight(.medium)).foregroundStyle(STVTheme.text).lineLimit(1)

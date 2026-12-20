@@ -726,7 +726,7 @@ struct DramaDetailView: View {
                 .font(.system(size: 14))
                 .foregroundStyle(STVTheme.secondary)
                 .lineSpacing(5)
-                .lineLimit(introOpen ? nil : 3)
+                .lineLimit(introOpen ? nil : 2)
                 .truncationMode(.tail)
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -736,7 +736,7 @@ struct DramaDetailView: View {
                         .lineSpacing(5)
                         .fixedSize(horizontal: false, vertical: true)
                         .hidden()
-                        .compatOnSize { introClamped = $0.height > 68 }
+                        .compatOnSize { introClamped = $0.height > 46 }
                 }
 
             if introClamped {
@@ -2423,11 +2423,12 @@ private struct DetailPlayButton: View {
 
     var body: some View {
         let frac = resume?.fraction ?? 0
-        let useAccentFill = scheme == .light
-        let bgFill: Color = useAccentFill ? STVTheme.accent : STVTheme.text
-        let fgColor: Color = useAccentFill ? STVTheme.onAccent : STVTheme.bg
-        let progTrack: Color = useAccentFill ? Color.white.opacity(0.24) : STVTheme.accent.opacity(0.24)
-        let progFill: Color = scheme == .light ? YMTheme.lime : STVTheme.accent
+        // Redesign: primary CTA is always acid-lime (dark) / olive (light) with onAccent text.
+        let useAccentFill = true
+        let bgFill: Color = STVTheme.accent
+        let fgColor: Color = STVTheme.onAccent
+        let progTrack: Color = scheme == .light ? Color.white.opacity(0.24) : Color.black.opacity(0.18)
+        let progFill: Color = scheme == .light ? YMTheme.lime : Color.black.opacity(0.72)
 
         NavigationLink(value: Route.play(series, resume?.episodeIndex)) {
             let label = HStack(spacing: 8) {
